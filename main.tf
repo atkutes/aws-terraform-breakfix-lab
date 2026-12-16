@@ -12,10 +12,19 @@ module "security" {
   my_ip  = var.my_ip
 }
 
+module "iam" {
+  source        = "./modules/iam"
+  s3_bucket_arn = module.s3.bucket_arn
+}
+
+module "s3" {
+  source = "./modules/s3"
+}
+
 module "ec2" {
   source = "./modules/ec2"
 
-  subnet_id = module.vpc.subnet_id
-  sg_id     = module.security.sg_id
-  key_name  = var.key_name
+  subnet_id             = module.vpc.subnet_id
+  sg_id                 = module.security.sg_id
+  instance_profile_name = module.iam.instance_profile_name
 }

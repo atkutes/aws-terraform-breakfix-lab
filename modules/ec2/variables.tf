@@ -1,3 +1,11 @@
-variable "subnet_id" {}
-variable "sg_id" {}
-variable "key_name" {}
+variable "subnet_id" {
+  type = string
+}
+
+variable "sg_id" {
+  type = string
+}
+
+variable "instance_profile_name" {
+  type = string
+}
