@@ -1,13 +1,9 @@
 variable "aws_region" {
-  default = "us-east-1"
+  type    = string
+  default = "eu-north-1"
 }
 
 variable "my_ip" {
-  description = "Your public IP for SSH access"
-  type        = string
-}
-
-variable "key_name" {
-  description = "EC2 key pair name"
+  description = "Your public IP in CIDR format"
   type        = string
 }
